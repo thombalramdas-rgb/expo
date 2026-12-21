@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4338ca">
+<title>Properties of a Circle | Arjun Kale</title>
+<style>
+:root{--ink:#172554;--muted:#526079;--paper:#f6f7ff;--purple:#5145cd;--pink:#ec4899;--blue:#0ea5e9;--green:#10b981;--orange:#f59e0b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#eef2ff,#fff7ed);color:var(--ink);min-height:100vh}
+header{padding:26px 16px 22px;text-align:center;background:linear-gradient(120deg,#4338ca,#7c3aed,#db2777);color:white;border-radius:0 0 28px 28px;box-shadow:0 8px 24px #312e8133}
+header h1{margin:0;font-size:clamp(26px,5vw,40px)}header p{margin:9px 0 0;color:#f3e8ff}
+main{width:min(1050px,94%);margin:24px auto 36px}.intro,.detail,.property-card{background:#ffffffed;border:1px solid #e0e7ff;border-radius:20px;box-shadow:0 8px 24px #1e1b4b12}
+.intro{padding:20px;text-align:center;margin-bottom:20px}.intro h2{margin:0 0 8px}.intro p{color:var(--muted);margin:0;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.property-card{padding:17px;text-align:left;cursor:pointer;transition:.2s;border-top:5px solid var(--accent)}.property-card:hover{transform:translateY(-4px);box-shadow:0 12px 26px #1e1b4b20}.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:white;font-weight:bold}.property-card h3{margin:12px 0 7px}.property-card p{margin:0;color:var(--muted);line-height:1.45;font-size:14px}.open{display:inline-block;margin-top:13px;color:var(--accent);font-weight:bold;font-size:14px}
+.detail{padding:20px;display:none}.detail.active{display:block}.home.hidden{display:none}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.btn{border:0;border-radius:12px;padding:11px 16px;background:var(--purple);color:white;font-weight:bold;cursor:pointer;font-size:14px}.btn.secondary{background:#e0e7ff;color:#312e81}.detail h2{margin:18px 0 5px;font-size:clamp(24px,4vw,32px)}.subtitle{color:var(--muted);margin:0 0 14px}.diagram-wrap{background:linear-gradient(135deg,#f5f3ff,#ecfeff);border:1px solid #ddd6fe;border-radius:18px;padding:8px;margin:14px 0}.diagram{display:block;width:100%;max-width:520px;height:auto;margin:auto}.explain{line-height:1.65;font-size:16px}.fact{background:#fff7ed;border-left:4px solid var(--orange);padding:12px 14px;border-radius:10px;margin-top:14px;line-height:1.5}.navrow{display:flex;gap:10px;justify-content:space-between;margin-top:20px;flex-wrap:wrap}footer{text-align:center;padding:20px;color:#64748b;font-size:13px}
+@media(max-width:520px){main{width:92%;margin-top:16px}.detail{padding:14px}.property-card{padding:15px}.navrow .btn{flex:1}}
+
+.calculator{background:#fff;border:1px solid #c7d2fe;border-radius:20px;padding:20px;margin:24px 0;box-shadow:0 8px 24px #1e1b4b12}.calculator h2{margin:0 0 8px;color:#4338ca}.calculator p{color:var(--muted);line-height:1.5}.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;text-align:left;margin-top:16px}.calc-field label{display:block;font-weight:bold;margin-bottom:7px}.calc-field input,.calc-field select{width:100%;min-height:46px;border:1px solid #cbd5e1;border-radius:10px;padding:10px;font-size:16px;background:white;color:var(--ink)}.calc-result{margin-top:16px;padding:15px;border-radius:12px;background:#eef2ff;border-left:5px solid #5145cd;line-height:1.6;min-height:58px}.calc-actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}.calc-note{font-size:13px;color:var(--muted)}
+
+</style>
+</head>
+<body>
+<header><h1>⭕ Properties of a Circle</h1><p>Explore the nine important parts and properties of a circle</p></header>
+<main>
+<section class="home" id="home">
+ <div class="intro"><h2>Welcome to the Circle Learning Hub!</h2><p>Select any property to explore its meaning and a labelled diagram. Every diagram clearly marks the centre <b>O</b>.</p></div>
+ <div class="grid" id="cards"></div>
+</section>
+<section class="detail" id="detail" aria-live="polite">
+ <div class="toolbar"><button class="btn secondary" id="backBtn">← All Properties</button><span id="counter" style="color:#64748b;font-weight:bold"></span></div>
+ <h2 id="detailTitle"></h2><p class="subtitle" id="detailSubtitle"></p>
+ <div class="diagram-wrap" id="diagram"></div>
+ <div class="explain" id="explanation"></div><div class="fact" id="fact"></div>
+ <div class="navrow"><button class="btn secondary" id="prevBtn">← Previous</button><button class="btn" id="nextBtn">Next Property →</button></div>
+</section>
+
+<section class="calculator" id="circleCalculator">
+ <h2>🧮 Circle Calculator</h2>
+ <p>Enter one measurement of a circle, choose what you want to find, and the calculator will work it out for you.</p>
+ <div class="calc-grid">
+  <div class="calc-field"><label for="knownValue">Enter the value</label><input id="knownValue" type="number" min="0" step="any" placeholder="For example, 14"></div>
+  <div class="calc-field"><label for="knownType">I have this measurement</label><select id="knownType"><option value="diameter">Diameter</option><option value="radius">Radius</option><option value="circumference">Circumference</option><option value="area">Area</option></select></div>
+  <div class="calc-field"><label for="wantedType">I want to find</label><select id="wantedType"><option value="radius">Radius</option><option value="diameter">Diameter</option><option value="circumference">Circumference</option><option value="area">Area</option></select></div>
+ </div>
+ <div class="calc-actions"><button class="btn" type="button" id="calculateBtn">Calculate</button><button class="btn secondary" type="button" id="clearCalcBtn">Clear</button></div>
+ <div class="calc-result" id="calcResult" aria-live="polite">Your answer will appear here.</div>
+ <p class="calc-note">Formulae used: d = 2r, C = 2 × (22/7) × r, A = (22/7) × r². The calculator uses π = 22/7.</p>
+</section>
+</main>
+<footer>© 2026 Arjun Kale. All rights reserved.</footer>
+<script>
+const properties=[
+ {name:'Centre',short:'The fixed point exactly in the middle of a circle.',desc:'The centre is the fixed point inside a circle from which every point on the circumference is at the same distance. It is usually represented by the letter O.',fact:'In this diagram, O is the centre of the circle.',draw:`<circle cx="210" cy="150" r="105" fill="#dbeafe" stroke="#4f46e5" stroke-width="4"/><circle cx="210" cy="150" r="5" fill="#e11d48"/><text x="222" y="145" class="lab">O (Centre)</text>`},
+ {name:'Radius',short:'A line segment from the centre to the circle.',desc:'A radius is a line segment joining the centre of a circle to any point on its circumference. All radii of the same circle are equal.',fact:'If the radius is r, then the diameter is 2r.',draw:`<circle cx="210" cy="150" r="105" fill="#dbeafe" stroke="#4f46e5" stroke-width="4"/><line x1="210" y1="150" x2="315" y2="150" stroke="#e11d48" stroke-width="5"/><circle cx="210" cy="150" r="5" fill="#e11d48"/><circle cx="315" cy="150" r="5" fill="#e11d48"/><text x="220" y="139" class="lab">O</text><text x="258" y="137" class="lab" fill="#be123c">Radius</text><text x="320" y="155" class="lab">A</text>`},
+ {name:'Diameter',short:'A chord passing through the centre.',desc:'A diameter is a chord that passes through the centre of a circle. It joins two points on the circumference and is the longest chord of a circle.',fact:'Diameter = 2 × Radius.',draw:`<circle cx="210" cy="150" r="105" fill="#dbeafe" stroke="#4f46e5" stroke-width="4"/><line x1="105" y1="150" x2="315" y2="150" stroke="#e11d48" stroke-width="5"/><circle cx="210" cy="150" r="5" fill="#e11d48"/><text x="92" y="155" class="lab">A</text><text x="320" y="155" class="lab">B</text><text x="218" y="140" class="lab">O</text><text x="164" y="135" class="lab" fill="#be123c">Diameter AB</text>`},
+ {name:'Chord',short:'A line segment joining two points on the circle.',desc:'A chord is a line segment whose endpoints lie on the circumference of a circle. A diameter is also a chord, and it is the longest chord.',fact:'Every diameter is a chord, but every chord is not a diameter.',draw:`<circle cx="210" cy="150" r="105" fill="#dbeafe" stroke="#4f46e5" stroke-width="4"/><line x1="125" y1="95" x2="295" y2="95" stroke="#e11d48" stroke-width="5"/><circle cx="210" cy="150" r="5" fill="#e11d48"/><text x="112" y="91" class="lab">A</text><text x="300" y="91" class="lab">B</text><text x="220" y="164" class="lab">O</text><text x="178" y="83" class="lab" fill="#be123c">Chord AB</text>`},
+ {name:'Circumference',short:'The boundary or outer edge of a circle.',desc:'The circumference is the distance around the boundary of a circle. It is the perimeter of the circle.',fact:'Circumference = 2πr or πd.',draw:`<circle cx="210" cy="150" r="105" fill="#dbeafe" stroke="#e11d48" stroke-width="7"/><circle cx="210" cy="150" r="5" fill="#312e81"/><text x="220" y="164" class="lab">O</text><text x="210" y="25" text-anchor="middle" class="lab" fill="#be123c">Circumference</text>`},
+ {name:'Arc',short:'A part of the circumference of a circle.',desc:'An arc is a continuous part of the circumference between two points on a circle. A shorter arc is called a minor arc and a longer one is called a major arc.',fact:'The two endpoints of an arc lie on the circumference.',draw:`<circle cx="210" cy="150" r="105" fill="#dbeafe" stroke="#4f46e5" stroke-width="4"/><path d="M 315 150 A 105 105 0 0 0 157.5 59.1" fill="none" stroke="#e11d48" stroke-width="8" stroke-linecap="round"/><circle cx="210" cy="150" r="5" fill="#312e81"/><text x="220" y="165" class="lab">O</text><text x="318" y="155" class="lab">A</text><text x="145" y="55" class="lab">B</text><text x="242" y="48" class="lab" fill="#be123c">Arc AB</text>`},
+ {name:'Sector',short:'The region enclosed by two radii and an arc.',desc:'A sector is the region of a circle bounded by two radii and the arc between them. It looks like a slice of a circular shape.',fact:'A sector has two radii and one arc as its boundaries.',draw:`<circle cx="210" cy="150" r="105" fill="#dbeafe" stroke="#4f46e5" stroke-width="4"/><path d="M210 150 L315 150 A105 105 0 0 0 157.5 59.1 Z" fill="#f9a8d4" stroke="#db2777" stroke-width="3"/><circle cx="210" cy="150" r="5" fill="#312e81"/><text x="220" y="165" class="lab">O</text><text x="320" y="155" class="lab">A</text><text x="145" y="55" class="lab">B</text><text x="230" y="92" class="lab" fill="#9d174d">Sector</text>`},
+ {name:'Segment',short:'The region between a chord and its arc.',desc:'A segment is the region enclosed by a chord and the arc corresponding to that chord. A circle can have a minor segment and a major segment.',fact:'A segment is bounded by one chord and one arc.',draw:`<circle cx="210" cy="150" r="105" fill="#dbeafe" stroke="#4f46e5" stroke-width="4"/><path d="M125 88 A105 105 0 0 0 295 88 L125 88 Z" fill="#fcd34d" stroke="#d97706" stroke-width="2"/><line x1="125" y1="88" x2="295" y2="88" stroke="#e11d48" stroke-width="4"/><circle cx="210" cy="150" r="5" fill="#312e81"/><text x="220" y="165" class="lab">O</text><text x="112" y="84" class="lab">A</text><text x="300" y="84" class="lab">B</text><text x="184" y="75" class="lab" fill="#92400e">Segment</text>`},
+ {name:'Semicircle',short:'One half of a circle formed by a diameter.',desc:'A semicircle is half of a circle. It is formed when a diameter divides a circle into two equal halves. Each semicircle is bounded by the diameter and a semicircular arc.',fact:'A semicircle is one-half of a circle and measures 180° at the centre.',draw:`<path d="M105 150 A105 105 0 0 1 315 150 Z" fill="#bbf7d0" stroke="#059669" stroke-width="4"/><path d="M105 150 A105 105 0 0 0 315 150" fill="none" stroke="#4f46e5" stroke-width="4"/><line x1="105" y1="150" x2="315" y2="150" stroke="#e11d48" stroke-width="4"/><circle cx="210" cy="150" r="5" fill="#312e81"/><text x="220" y="165" class="lab">O</text><text x="90" y="155" class="lab">A</text><text x="320" y="155" class="lab">B</text><text x="210" y="82" text-anchor="middle" class="lab" fill="#047857">Semicircle</text>`}
+];
+const cards=document.getElementById('cards');
+properties.forEach((p,i)=>{const c=document.createElement('button');c.type='button';c.className='property-card';c.style.setProperty('--accent',['#7c3aed','#e11d48','#0284c7','#059669','#d97706','#db2777','#4f46e5','#ca8a04','#0d9488'][i]);c.innerHTML=`<span class="num">${i+1}</span><h3>${p.name}</h3><p>${p.short}</p><span class="open">Explore property →</span>`;c.addEventListener('click',()=>showProperty(i));cards.appendChild(c)});
+let current=0;const home=document.getElementById('home'),detail=document.getElementById('detail');
+function showProperty(i){current=(i+properties.length)%properties.length;const p=properties[current];document.getElementById('detailTitle').textContent=(current+1)+'. '+p.name;document.getElementById('detailSubtitle').textContent=p.short;document.getElementById('explanation').textContent=p.desc;document.getElementById('fact').textContent=p.fact;document.getElementById('counter').textContent=`PROPERTY ${current+1} OF 9`;document.getElementById('diagram').innerHTML=`<svg class="diagram" viewBox="0 0 420 300" role="img" aria-label="Diagram showing ${p.name} of a circle"><style>.lab{font: bold 13px Arial;fill:#172554}
+.calculator{background:#fff;border:1px solid #c7d2fe;border-radius:20px;padding:20px;margin:24px 0;box-shadow:0 8px 24px #1e1b4b12}.calculator h2{margin:0 0 8px;color:#4338ca}.calculator p{color:var(--muted);line-height:1.5}.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;text-align:left;margin-top:16px}.calc-field label{display:block;font-weight:bold;margin-bottom:7px}.calc-field input,.calc-field select{width:100%;min-height:46px;border:1px solid #cbd5e1;border-radius:10px;padding:10px;font-size:16px;background:white;color:var(--ink)}.calc-result{margin-top:16px;padding:15px;border-radius:12px;background:#eef2ff;border-left:5px solid #5145cd;line-height:1.6;min-height:58px}.calc-actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}.calc-note{font-size:13px;color:var(--muted)}
+
+</style>${p.draw}</svg>`;home.classList.add('hidden');detail.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});history.replaceState({property:current},'',`#property-${current+1}`);document.getElementById('prevBtn').disabled=current===0;document.getElementById('nextBtn').textContent=current===8?'Back to First Property →':'Next Property →'}
+function showHome(){detail.classList.remove('active');home.classList.remove('hidden');history.replaceState({},'',location.pathname);window.scrollTo({top:0,behavior:'smooth'})}
+document.getElementById('backBtn').addEventListener('click',showHome);document.getElementById('prevBtn').addEventListener('click',()=>showProperty(current-1));document.getElementById('nextBtn').addEventListener('click',()=>showProperty(current+1));
+
+const knownValueInput=document.getElementById('knownValue');
+const knownTypeSelect=document.getElementById('knownType');
+const wantedTypeSelect=document.getElementById('wantedType');
+const calcResult=document.getElementById('calcResult');
+const circlePi=22/7;
+const measurementNames={radius:'Radius',diameter:'Diameter',circumference:'Circumference',area:'Area'};
+function calculateCircle(){
+ const value=Number(knownValueInput.value);
+ const known=knownTypeSelect.value;
+ const wanted=wantedTypeSelect.value;
+ if(knownValueInput.value.trim()===''||!Number.isFinite(value)||value<=0){calcResult.textContent='Please enter a number greater than zero.';knownValueInput.focus();return;}
+ let radius;
+ if(known==='radius') radius=value;
+ if(known==='diameter') radius=value/2;
+ if(known==='circumference') radius=value/(2*circlePi);
+ if(known==='area') radius=Math.sqrt(value/circlePi);
+ let answer;
+ if(wanted==='radius') answer=radius;
+ if(wanted==='diameter') answer=2*radius;
+ if(wanted==='circumference') answer=2*circlePi*radius;
+ if(wanted==='area') answer=circlePi*radius*radius;
+ const pretty=n=>Number(n.toPrecision(10)).toString();
+ const units={radius:'units',diameter:'units',circumference:'units',area:'square units'};
+ const formula=(known===wanted)?'The measurement is already the one you selected.':`Using the circle formulae, the ${measurementNames[wanted].toLowerCase()} is calculated from the ${measurementNames[known].toLowerCase()}.`;
+ calcResult.innerHTML=`<strong>${measurementNames[wanted]} = ${pretty(answer)} ${units[wanted]}</strong><br>${formula}<br><span class="calc-note">Calculated using π = 22/7.</span>`;
+}
+document.getElementById('calculateBtn').addEventListener('click',calculateCircle);
+document.getElementById('clearCalcBtn').addEventListener('click',()=>{knownValueInput.value='';knownTypeSelect.value='diameter';wantedTypeSelect.value='radius';calcResult.textContent='Your answer will appear here.';knownValueInput.focus();});
+knownValueInput.addEventListener('keydown',e=>{if(e.key==='Enter')calculateCircle();});
+
+const match=location.hash.match(/^#property-(\d+)$/);if(match){const n=Number(match[1]);if(n>=1&&n<=9)showProperty(n-1)}
+</script>
+</body>
+</html>
